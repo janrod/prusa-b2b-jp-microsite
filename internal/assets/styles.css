@@ -461,7 +461,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .x-schem { font-size: .74rem; color: var(--muted); line-height: 1.55; }
 .x-loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: .9rem; color: var(--muted); }
 
-@media screen and (max-width: 1180px) {
+@media screen and (max-width: 1023px) {
   .x3d { grid-template-columns: minmax(0, 1fr); grid-template-rows: 58vh auto; height: auto; }
   .x-stage { order: -1; }
   .x-side { border-right: 0; }
@@ -507,7 +507,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 }
 
 /* Shrunk panels. Only where the panels sit beside the model; stacked and phone layouts ignore the stored choice. */
-@media screen and (min-width: 1181px) {
+@media screen and (min-width: 1024px) {
   .x-rail.no-media .x-photos, .x-rail.no-media .x-screens { display: none; }
   .x3d.list-small { grid-template-columns: 3.5rem minmax(0, 1fr); }
   .list-small .x-side-head { flex-direction: column; padding: .75rem .5rem .5rem; }
@@ -522,7 +522,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
   .list-small .x-proc-head .btn span { display: none; }
   .list-small .x-steps button { justify-content: center; padding: .3rem 0; }
 }
-@media screen and (max-width: 1180px) {
+@media screen and (max-width: 1023px) {
   .x-side-head .x-fold, .x-step-top .x-fold { display: none; }
 }
 @media screen and (min-width: 861px) {
@@ -537,7 +537,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 }
 
 /* Short laptop windows: tighter panels so photo, firmware screen and step all fit together. */
-@media screen and (max-height: 820px) and (min-width: 1181px) {
+@media screen and (max-height: 820px) and (min-width: 1024px) {
   .x-screens, .x-photos { padding: .5rem; }
   .x-screen-img img { max-height: 25vh; }
   .x-rail.both .x-screen-img img { max-height: 17vh; }
