@@ -50,7 +50,7 @@
     --glass: rgba(31, 33, 36, .88);
     --shadow: rgba(0, 0, 0, .42);
   }
-  /* The official lockup is black or white only: inverting the black artwork gives the white one. */
+  /* The PRUSA wordmark is black or white only: inverting the black artwork gives the white one. */
   :root[data-theme="dark"] .brand img { filter: invert(1); }
 }
 
@@ -807,7 +807,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
     --orange-dark: #ff7a3d; --orange-on-dark: #ff7a3d; --ok: #55c583; --no: #ff8a80;
   }
   .print-dark .sheet { background: var(--bg); }
-  .print-dark .sheet-mast img { filter: invert(1); } /* white lockup, as on the panels */
+  .print-dark .sheet-mast img { filter: invert(1); } /* white wordmark, as on the panels */
   .print-dark .hero, .print-dark .doc-head, .print-dark .band { box-shadow: inset 0 0 0 1px var(--line); }
   .print-dark .hero .lead, .print-dark .band p:last-child { color: var(--muted); }
   .print-dark thead th { border-bottom: 1.5px solid var(--orange); color: var(--muted); }
@@ -822,7 +822,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
     display: flex; align-items: flex-end; justify-content: space-between;
     margin-bottom: 9mm;
   }
-  .sheet-mast img { width: 25mm; height: auto; } /* brand manual: 25 mm minimum in print */
+  .sheet-mast img { width: 25mm; height: auto; } /* the PRUSA wordmark, as wide as the old lockup */
   .sheet-mast span { font-size: .78rem; color: var(--muted); font-weight: 500; }
   .sheet-foot {
     display: flex; justify-content: space-between; gap: 6mm;
