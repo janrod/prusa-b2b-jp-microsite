@@ -814,6 +814,100 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
   .ct-cards { max-width: 320px; }
 }
 
+/* ---------- quote builder (internal/quote/quote.js; only on the password-protected site) ---------- */
+
+.doc[data-doc="quote"] { max-width: 1400px; }
+.q-bar {
+  position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: .5rem;
+  margin: 1.25rem 0; padding: .75rem 0; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.q-bar .primary { margin-left: auto; }
+.q-cols { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.q-editor { display: grid; gap: 1rem; }
+.q-editor fieldset { margin: 0; padding: .9rem 1rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: .6rem; min-width: 0; }
+.q-editor legend { padding: 0 .35rem; font-weight: 700; font-size: .9rem; }
+.q-editor h3 { margin: .4rem 0 0; font-size: .84rem; }
+.q-f { display: grid; gap: .15rem; min-width: 0; }
+.q-f > span { font-size: .72rem; color: var(--muted); }
+.q-editor input:not([type=checkbox]), .q-editor select, .q-editor textarea {
+  width: 100%; min-width: 0; padding: .4rem .55rem; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: .86rem; line-height: 1.5;
+}
+.q-editor input:focus, .q-editor select:focus, .q-editor textarea:focus { outline: 0; border-color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.q-pick { display: flex; gap: .4rem; }
+.q-pick .btn { flex: none; white-space: nowrap; }
+.q-hint { margin: 0; font-size: .72rem; line-height: 1.6; color: var(--muted); }
+.q-check { display: flex; align-items: center; gap: .45rem; font-size: .86rem; cursor: pointer; }
+.q-check input { accent-color: var(--orange); width: 1rem; height: 1rem; }
+.q-lines { display: grid; gap: .5rem; }
+.q-line {
+  display: grid; gap: .3rem; padding: .5rem; border-radius: var(--radius); background: var(--panel);
+  grid-template-columns: 1fr 1fr 1.6fr auto auto;
+  grid-template-areas: "name name name name name" "spec spec spec spec spec" "qty unit price dup del";
+}
+.q-line [data-l=name] { grid-area: name; } .q-line [data-l=spec] { grid-area: spec; }
+.q-line [data-l=qty] { grid-area: qty; } .q-line [data-l=unit] { grid-area: unit; } .q-line [data-l=price] { grid-area: price; }
+.q-icon { display: grid; place-items: center; width: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer; }
+.q-icon:hover { border-color: var(--ink); }
+.q-mail { font-size: .8rem !important; line-height: 1.7 !important; resize: vertical; }
+.q-preview-col { position: sticky; top: 4.5rem; min-width: 0; }
+.q-preview { zoom: var(--qz, 1); }
+
+/* The quotation itself: always black on white, sized in mm and pt for A4. */
+.q-paper {
+  width: 210mm; min-height: 296mm; padding: 12mm 15mm 11mm; margin: 0 auto; background: #fff; color: #26282c;
+  font-size: 9pt; line-height: 1.55; letter-spacing: 0; box-shadow: 0 2px 14px var(--shadow); color-scheme: light;
+}
+.q-paper:lang(ja) { letter-spacing: .02em; }
+.q-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.q-top img { width: 26mm; height: auto; filter: none; }
+.q-meta { display: grid; grid-template-columns: auto auto; gap: .3mm 4mm; margin: 0; font-size: 8.5pt; }
+.q-meta dt { color: #6b6f75; } .q-meta dd { margin: 0; text-align: right; }
+.q-title { margin: 4mm 0 5mm; font-family: var(--jp); font-size: 20pt; font-weight: 700; line-height: 1.2; text-align: center; letter-spacing: .4em; color: #26282c; }
+.q-paper:lang(en) .q-title { letter-spacing: .12em; text-transform: uppercase; font-size: 17pt; }
+.q-parties { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10mm; margin-bottom: 5mm; }
+.q-to-co { padding-bottom: 1mm; border-bottom: .3mm solid #26282c; font-size: 13pt; font-weight: 700; line-height: 1.4; }
+.q-to-person { margin-top: 1.5mm; font-size: 10.5pt; }
+.q-to-addr { margin-top: 1mm; font-size: 8.5pt; color: #6b6f75; }
+.q-intro { margin: 4mm 0 2mm; font-size: 8.5pt; }
+.q-terms { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.q-terms th { width: 24mm; padding: .9mm 0; color: #6b6f75; font-weight: 500; text-align: left; vertical-align: top; }
+.q-terms td { padding: .9mm 0; border-bottom: .2mm solid #e3e4e6; }
+.q-total {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; margin-top: 4mm; padding: 2.5mm 3.5mm;
+  border-radius: 1mm; background: #fff2ea; border-left: 1.2mm solid #fd5000;
+}
+.q-total span { font-size: 10pt; font-weight: 700; } .q-total small { font-size: 8pt; font-weight: 500; }
+.q-total b { font-size: 17pt; font-weight: 700; font-variant-numeric: tabular-nums; }
+.q-from { font-size: 8.3pt; line-height: 1.6; }
+.q-from > b { display: block; font-size: 10pt; margin-bottom: .5mm; }
+.q-staff { margin-top: 4mm; padding-top: 2.5mm; border-top: .2mm solid #e3e4e6; }
+.q-staff span { display: block; font-size: 7.5pt; color: #6b6f75; }
+.q-staff b { font-size: 9.5pt; }
+.q-items { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.q-items th { padding: 1.6mm 2mm; background: #3a3d42; color: #fff; font-size: 8pt; font-weight: 600; text-align: left; }
+.q-items td { padding: 1.8mm 2mm; border-bottom: .2mm solid #d9dadd; vertical-align: top; }
+.q-items td b { font-weight: 600; }
+.q-items td small { display: block; margin-top: .5mm; font-size: 7.3pt; line-height: 1.45; color: #6b6f75; }
+.q-items th:first-child { width: 9mm; } .q-items th:nth-child(3) { width: 13mm; } .q-items th:nth-child(4) { width: 15mm; }
+.q-items th:nth-child(5) { width: 25mm; } .q-items th:nth-child(6) { width: 27mm; }
+.q-items .q-empty td { height: 6.5mm; }
+.q-r { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.q-c { text-align: center !important; white-space: nowrap; }
+.q-sum { width: 78mm; margin: 2mm 0 4mm auto; border-collapse: collapse; font-size: 9pt; }
+.q-sum th { padding: 1.1mm 2mm; text-align: left; font-weight: 500; color: #6b6f75; }
+.q-sum td { padding: 1.1mm 2mm; text-align: right; font-variant-numeric: tabular-nums; }
+.q-sum .q-grand th, .q-sum .q-grand td { border-top: .4mm solid #26282c; color: #26282c; font-weight: 700; font-size: 11pt; padding-top: 1.8mm; }
+.q-notes { padding: 3mm 4mm; border: .2mm solid #d9dadd; border-radius: 1mm; font-size: 8pt; line-height: 1.6; }
+.q-notes h3 { margin: 0 0 1mm; font-size: 8.5pt; font-weight: 700; }
+.q-notes ul { margin: 0; padding-left: 4mm; }
+
+@media screen and (max-width: 1279px) {
+  .q-cols { grid-template-columns: minmax(0, 1fr); }
+  .q-preview-col { position: static; }
+}
+
 /* ---------- print: one .sheet = one A4 page ---------- */
 
 @page { size: A4 portrait; margin: 0; }
@@ -824,6 +918,12 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
      become Type 3 in Chrome's PDF output, which commercial print preflight often rejects. */
   :root { --jp: "Noto Sans JP Print", "Noto Sans JP", sans-serif; }
   .sidebar, .toolbar, .draft-note { display: none !important; }
+  /* Quote builder: print only the A4 quotation, at full size. */
+  .doc[data-doc="quote"] .q-wrap > :not(.q-cols), .doc[data-doc="quote"] .q-editor { display: none !important; }
+  .doc[data-doc="quote"] .q-cols { display: block; }
+  .doc[data-doc="quote"] .q-preview-col { position: static; }
+  .doc[data-doc="quote"] .q-preview { zoom: 1 !important; }
+  .q-paper { box-shadow: none; margin: 0; min-height: 0; }
   .content { margin: 0; padding: 0; min-height: 0; }
   .doc { max-width: none; margin: 0; }
   .doc.active { display: block; }
