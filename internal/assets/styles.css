@@ -589,6 +589,8 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .nav a[hidden] { display: none; }
 .nav-internal { margin-top: .5rem; position: relative; }
 .nav-internal::before { content: ""; position: absolute; left: .85rem; right: .85rem; top: -.55rem; border-top: 1px solid var(--line); }
+.nav-internal:not([hidden]) ~ .nav-internal { margin-top: 0; }
+.nav-internal:not([hidden]) ~ .nav-internal::before { display: none; }
 
 .doc[data-doc="calc"] { max-width: 1180px; }
 :root {
@@ -753,6 +755,63 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
   .c-table td small { display: none; }
   .c-bar-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .c-loss { grid-column: 1; }
+}
+
+/* ---------- contacts (internal/contacts/contacts.js; only on the password-protected site) ---------- */
+
+.doc[data-doc="contacts"] { max-width: 1100px; }
+.ct-bar {
+  position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+  margin: 1.5rem 0 .5rem; padding: .75rem 0; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.ct-search {
+  flex: 1 1 18rem; display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted);
+}
+.ct-search:focus-within { border-color: var(--orange); }
+.ct-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: .9rem; }
+.ct-only { display: flex; align-items: center; gap: .35rem; font-size: .84rem; cursor: pointer; }
+.ct-only input { accent-color: var(--orange); }
+.ct-count { font-size: .8rem; color: var(--muted); }
+.ct-co { padding: 1.75rem 0 .5rem; border-bottom: 1px solid var(--line); }
+.ct-co h2 { margin: 0 0 .35rem; padding: 0; border: 0; font-size: 1.15rem; display: block; }
+.ct-co h2 small { margin-left: .5rem; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.ct-group { display: inline-block; margin-bottom: .35rem; padding: 0 .5rem; border-radius: 99px; background: var(--panel); font-size: .72rem; color: var(--muted); }
+.ct-facts { font-size: .8rem; color: var(--muted); line-height: 1.7; }
+.ct-facts i { margin: 0 .5rem; font-style: normal; }
+.ct-conote { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); line-height: 1.7; }
+.ct-person {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 17rem); gap: .5rem 1.5rem; align-items: start;
+  padding: 1rem 0; border-top: 1px dashed var(--line);
+}
+.ct-co header + .ct-person { margin-top: .9rem; }
+.ct-cards { display: grid; gap: .5rem; }
+.ct-card { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); cursor: zoom-in; overflow: hidden; }
+.ct-card img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: contain; }
+.ct-card:hover { border-color: var(--orange); }
+.ct-who { font-size: .84rem; line-height: 1.6; }
+.ct-name { font-size: 1.1rem; font-weight: 700; }
+.ct-name small { margin-left: .4rem; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.ct-title { font-weight: 500; }
+.ct-dept, .ct-note { color: var(--muted); }
+.ct-check { display: flex; gap: .35rem; margin-top: .4rem; padding: .35rem .6rem; border-radius: var(--radius); background: var(--tint); color: var(--orange-dark); font-size: .78rem; }
+.ct-check .icon { margin-top: .15em; }
+.ct-reach { font-size: .84rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ct-reach span { display: inline-block; min-width: 3.5rem; color: var(--muted); font-size: .75rem; }
+.ct-none { padding: 2rem 0; color: var(--muted); }
+.ct-dialog { max-width: min(92vw, 1000px); padding: 1rem; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.ct-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.ct-dialog form { position: absolute; top: .5rem; right: .5rem; }
+.ct-dialog img { max-height: 80vh; width: auto; margin: 0 auto; border-radius: 4px; }
+.ct-dialog p { margin: .6rem 0 0; font-size: .84rem; text-align: center; }
+
+@media screen and (max-width: 860px) {
+  .ct-person { grid-template-columns: 160px minmax(0, 1fr); }
+  .ct-reach { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 560px) {
+  .ct-person { grid-template-columns: minmax(0, 1fr); }
+  .ct-cards { max-width: 320px; }
 }
 
 /* ---------- print: one .sheet = one A4 page ---------- */
