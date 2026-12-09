@@ -11,8 +11,10 @@ document.documentElement.classList.add("js");
 function setContact() {
   const email = SITE.contactEmail.trim();
   document.querySelectorAll("[data-contact]").forEach((a) => {
-    a.href = email ? `mailto:${email}?subject=${encodeURIComponent(SITE.contactSubject)}` : "#contact";
+    const subject = a.dataset.subject || SITE.contactSubject;
+    a.href = email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "#contact";
   });
+  document.querySelectorAll("[data-contact-text]").forEach((a) => { if (email) a.href = `mailto:${email}`; });
   const note = document.querySelector("[data-contact-unset]");
   if (note) note.hidden = Boolean(email);
 }
