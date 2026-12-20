@@ -889,7 +889,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-items th { padding: 1.6mm 2mm; background: #3a3d42; color: #fff; font-size: 8pt; font-weight: 600; text-align: left; }
 .q-items td { padding: 1.8mm 2mm; border-bottom: .2mm solid #d9dadd; vertical-align: top; }
 .q-items td b { font-weight: 600; }
-.q-items td small { display: block; margin-top: .5mm; font-size: 7.3pt; line-height: 1.45; color: #6b6f75; }
+.q-items td small { display: block; margin-top: .5mm; font-size: 7.3pt; line-height: 1.45; color: #6b6f75; white-space: pre-line; }
 .q-items th:first-child { width: 9mm; } .q-items th:nth-child(3) { width: 13mm; } .q-items th:nth-child(4) { width: 15mm; }
 .q-items th:nth-child(5) { width: 25mm; } .q-items th:nth-child(6) { width: 27mm; }
 .q-items .q-empty td { height: 6.5mm; }
