@@ -902,6 +902,11 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-notes { padding: 3mm 4mm; border: .2mm solid #d9dadd; border-radius: 1mm; font-size: 8pt; line-height: 1.6; }
 .q-notes h3 { margin: 0 0 1mm; font-size: 8.5pt; font-weight: 700; }
 .q-notes ul { margin: 0; padding-left: 4mm; }
+.q-notes h4 { margin: 2.2mm 0 1mm; padding-top: 2mm; border-top: .2mm solid #e3e4e6; font-size: 8pt; font-weight: 700; }
+.q-notes ul + h4 { margin-top: 2.2mm; }
+.q-notes h3 + h4 { margin-top: 0; padding-top: 0; border-top: 0; }
+.q-acc { columns: 2; column-gap: 8mm; }
+.q-acc li { break-inside: avoid; }
 
 @media screen and (max-width: 1279px) {
   .q-cols { grid-template-columns: minmax(0, 1fr); }
