@@ -892,7 +892,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-items td small { display: block; margin-top: .5mm; font-size: 7.3pt; line-height: 1.45; color: #6b6f75; white-space: pre-line; }
 .q-items th:first-child { width: 9mm; } .q-items th:nth-child(3) { width: 13mm; } .q-items th:nth-child(4) { width: 15mm; }
 .q-items th:nth-child(5) { width: 25mm; } .q-items th:nth-child(6) { width: 27mm; }
-.q-items .q-empty td { height: 6.5mm; }
+.q-items .q-empty td { height: 6mm; }
 .q-r { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .q-c { text-align: center !important; white-space: nowrap; }
 .q-sum { width: 78mm; margin: 2mm 0 4mm auto; border-collapse: collapse; font-size: 9pt; }
@@ -902,11 +902,24 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-notes { padding: 3mm 4mm; border: .2mm solid #d9dadd; border-radius: 1mm; font-size: 8pt; line-height: 1.6; }
 .q-notes h3 { margin: 0 0 1mm; font-size: 8.5pt; font-weight: 700; }
 .q-notes ul { margin: 0; padding-left: 4mm; }
+.q-notes li { margin: 0; }
 .q-notes h4 { margin: 2.2mm 0 1mm; padding-top: 2mm; border-top: .2mm solid #e3e4e6; font-size: 8pt; font-weight: 700; }
 .q-notes ul + h4 { margin-top: 2.2mm; }
 .q-notes h3 + h4 { margin-top: 0; padding-top: 0; border-top: 0; }
 .q-acc { columns: 2; column-gap: 8mm; }
 .q-acc li { break-inside: avoid; }
+/* Compact layout, switched on by fitPage() in quote.js only when the quotation would not fit one page. */
+.q-paper.q-tight { padding-top: 9mm; padding-bottom: 9mm; line-height: 1.45; }
+.q-tight .q-title { margin: 2mm 0 3mm; }
+.q-tight .q-parties { margin-bottom: 3mm; }
+.q-tight .q-intro { margin: 2.5mm 0 1mm; }
+.q-tight .q-terms th, .q-tight .q-terms td { padding: .6mm 0; }
+.q-tight .q-total { margin-top: 3mm; padding: 2mm 3.5mm; }
+.q-tight .q-staff { margin-top: 3mm; padding-top: 2mm; }
+.q-tight .q-items td { padding: 1.3mm 2mm; }
+.q-tight .q-sum { margin: 1mm 0 2.5mm auto; }
+.q-tight .q-sum td, .q-tight .q-sum th { padding-top: .8mm; padding-bottom: .8mm; }
+.q-tight .q-notes { padding: 2.5mm 4mm; line-height: 1.45; }
 
 @media screen and (max-width: 1279px) {
   .q-cols { grid-template-columns: minmax(0, 1fr); }
