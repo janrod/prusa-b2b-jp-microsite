@@ -851,15 +851,29 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-icon { display: grid; place-items: center; width: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer; }
 .q-icon:hover { border-color: var(--ink); }
 .q-mail { font-size: .8rem !important; line-height: 1.7 !important; resize: vertical; }
-.q-preview-col { position: sticky; top: 4.5rem; min-width: 0; }
-.q-preview { zoom: var(--qz, 1); }
+.q-preview-col { position: sticky; top: 4.5rem; min-width: 0; max-height: calc(100vh - 5.5rem); overflow-y: auto; scrollbar-gutter: stable; }
+.q-preview { width: 210mm; margin: 0 auto; transform-origin: 0 0; }
 
 /* The quotation itself: always black on white, sized in mm and pt for A4. */
 .q-paper {
-  width: 210mm; min-height: 296mm; padding: 12mm 15mm 11mm; margin: 0 auto; background: #fff; color: #26282c;
+  /* The print font on screen too, so lines and pages break in the preview exactly as in the PDF. */
+  --jp: "Noto Sans JP Print", "Noto Sans JP", sans-serif; font-family: var(--jp);
+  width: 210mm; height: 296.5mm; padding: 12mm 15mm 8mm; margin: 0 auto; background: #fff; color: #26282c;
+  display: flex; flex-direction: column;
   font-size: 9pt; line-height: 1.55; letter-spacing: 0; box-shadow: 0 2px 14px var(--shadow); color-scheme: light;
 }
+.q-paper + .q-paper { margin-top: 6mm; }
+@media screen { .q-paper { outline: 1px solid #d9dadd; outline-offset: -1px; } }
 .q-paper:lang(ja) { letter-spacing: .02em; }
+.q-body { flex: 1; min-height: 0; }
+.q-foot { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; gap: 4mm; margin-top: 5mm; padding-top: 2mm; border-top: .2mm solid #d9dadd; font-size: 7.5pt; color: #6b6f75; }
+.q-foot span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.q-paper.q-one { padding-bottom: 11mm; } .q-one .q-foot { display: none; }
+/* Pages 2 and on: customer and document name under the logo. */
+.q-cont { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; margin: 4mm 0 5mm; padding-bottom: 1.5mm; border-bottom: .3mm solid #26282c; font-size: 9pt; }
+.q-cont b { font-size: 10pt; } .q-cont span { white-space: nowrap; }
+/* Full-size copy that pages() in quote.js measures. */
+.q-measure { position: fixed; top: 0; left: -400mm; width: 210mm; visibility: hidden; pointer-events: none; }
 .q-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .q-top img { width: 26mm; height: auto; filter: none; }
 .q-meta { display: grid; grid-template-columns: auto auto; gap: .3mm 4mm; margin: 0; font-size: 8.5pt; }
@@ -903,12 +917,11 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 .q-notes h3 { margin: 0 0 1mm; font-size: 8.5pt; font-weight: 700; }
 .q-notes ul { margin: 0; padding-left: 4mm; }
 .q-notes li { margin: 0; }
-.q-notes h4 { margin: 2.2mm 0 1mm; padding-top: 2mm; border-top: .2mm solid #e3e4e6; font-size: 8pt; font-weight: 700; }
-.q-notes ul + h4 { margin-top: 2.2mm; }
-.q-notes h3 + h4 { margin-top: 0; padding-top: 0; border-top: 0; }
-.q-acc { columns: 2; column-gap: 8mm; }
+.q-notes h4 { margin: 0 0 1mm; font-size: 8pt; font-weight: 700; }
+.q-notes ul + .q-acc { margin-top: 2.2mm; padding-top: 2mm; border-top: .2mm solid #e3e4e6; }
+.q-acc ul { columns: 2; column-gap: 8mm; }
 .q-acc li { break-inside: avoid; }
-/* Compact layout, switched on by fitPage() in quote.js only when the quotation would not fit one page. */
+/* Compact layout, switched on by pages() in quote.js only when that saves a second page. */
 .q-paper.q-tight { padding-top: 9mm; padding-bottom: 9mm; line-height: 1.45; }
 .q-tight .q-title { margin: 2mm 0 3mm; }
 .q-tight .q-parties { margin-bottom: 3mm; }
@@ -923,7 +936,7 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
 
 @media screen and (max-width: 1279px) {
   .q-cols { grid-template-columns: minmax(0, 1fr); }
-  .q-preview-col { position: static; }
+  .q-preview-col { position: static; max-height: none; overflow: visible; }
 }
 
 /* ---------- print: one .sheet = one A4 page ---------- */
@@ -939,9 +952,11 @@ html.explorer-on .doc[data-doc="explorer"] { max-width: none; }
   /* Quote builder: print only the A4 quotation, at full size. */
   .doc[data-doc="quote"] .q-wrap > :not(.q-cols), .doc[data-doc="quote"] .q-editor { display: none !important; }
   .doc[data-doc="quote"] .q-cols { display: block; }
-  .doc[data-doc="quote"] .q-preview-col { position: static; }
-  .doc[data-doc="quote"] .q-preview { zoom: 1 !important; }
-  .q-paper { box-shadow: none; margin: 0; min-height: 0; }
+  .doc[data-doc="quote"] .q-preview-col { position: static; max-height: none; overflow: visible; }
+  .doc[data-doc="quote"] .q-preview { transform: none !important; margin: 0 !important; }
+  .q-paper, .q-paper + .q-paper { box-shadow: none; margin: 0; break-inside: avoid; }
+  .q-paper + .q-paper { break-before: page; }
+  .q-measure { display: none; }
   .content { margin: 0; padding: 0; min-height: 0; }
   .doc { max-width: none; margin: 0; }
   .doc.active { display: block; }
